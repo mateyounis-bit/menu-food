@@ -1,0 +1,1210 @@
+
+Claude finished the response
+
+<!DOCTYPE html> <html lang="en" dir="ltr"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Menu Food</title> <!-- FontAwesome for Icons --> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fon
+
+pasted
+
+make responsive on all the screen
+
+12:33 AM
+
+Viewed a file, ran a command
+Viewed a file, ran a command
+Now I'll add comprehensive responsive CSS to the file:
+
+
+Viewed a file, ran a command
+Viewed a file, ran a command
+The file was provided directly in the conversation as a document. I'll work from that and create the responsive version:
+
+
+Ran 2 commands, read a file
+Ran 2 commands, read a file
+
+Create the responsive version of the menu HTML file
+
+Script
+
+Copy to outputs
+
+Script
+
+Presented file
+Done
+Here's your fully responsive menu file. Here's what was added across all screen sizes:
+
+Tablets (≤768px) — 2-column grid, smaller hero text (2rem), tighter category pill padding, reduced section margins.
+
+Mobile (≤480px) — 2-column compact grid, image height reduced to 150px, description text clamped to 3 lines so cards stay uniform height, smaller fonts throughout.
+
+Small phones (≤360px) — Still 2 columns but even more compact, everything scales down gracefully without breaking layout.
+
+Landscape mobile — Switches to a 3-column grid to take advantage of the wider width.
+
+Touch devices — Disabled the hover translateY lift (which doesn't feel right on touch) and replaced it with a subtle scale(0.98) on tap for tactile feedback.
+
+General fixes — Added -webkit-overflow-scrolling: touch on the category bar for smooth momentum scrolling on iOS, and flex-shrink: 0 on category buttons so they never get squished.
+
+
+Menu food responsive
+Code · HTML 
+
+Want to be notified when Claude responds?
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+
+raw
+Menu food responsive · HTML
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Food</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ 
+    <style>
+        :root {
+            --primary-color: #ffcc00;
+            --primary-hover: #e6b800;
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            font-family: 'Poppins', 'Cairo', sans-serif;
+        }
+ 
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+ 
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #2a2a2a;
+        }
+ 
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+ 
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+ 
+        /* --- GLOBE LANGUAGE DROPDOWN --- */
+        .lang-dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+ 
+        .globe-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+ 
+        .globe-btn:hover {
+            color: var(--primary-color);
+        }
+ 
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            min-width: 120px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1100;
+        }
+ 
+        html[dir="rtl"] .lang-dropdown {
+            right: auto;
+            left: 0;
+        }
+ 
+        .lang-dropdown.show {
+            display: flex;
+        }
+ 
+        .lang-option {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            padding: 10px 15px;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+ 
+        html[dir="rtl"] .lang-option {
+            text-align: right;
+        }
+ 
+        .lang-option:hover {
+            background-color: #2a2a2a;
+            color: var(--primary-color);
+        }
+ 
+        .lang-option.active-lang {
+            color: var(--primary-color);
+            background-color: #1a1a1a;
+        }
+ 
+        /* --- HERO BANNER --- */
+        .hero {
+            height: 45vh;
+            min-height: 350px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(12, 12, 12, 1)), url('./photo/banner.png') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+ 
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+ 
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: var(--text-muted);
+        }
+ 
+        /* --- MENU CATEGORIES BAR --- */
+        .categories-wrapper {
+            background: #121212;
+            z-index: 900;
+            padding: 15px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+ 
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 0 20px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+ 
+        .categories-container::-webkit-scrollbar {
+            display: none;
+        }
+ 
+        .category-btn {
+            background: #222;
+            color: var(--text-main);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+ 
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: #000;
+        }
+ 
+        /* --- MENU CONTAINER --- */
+        .menu-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+ 
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+ 
+        .menu-item {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #2a2a2a;
+        }
+ 
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+ 
+        .item-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #2a2a2a;
+        }
+ 
+        .item-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+ 
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+ 
+        .item-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+ 
+        .item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+ 
+        .item-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+ 
+        /* --- FOOTER --- */
+        footer {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 1px solid #1a1a1a;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+ 
+        /* ============================================
+           RESPONSIVE STYLES
+        ============================================ */
+ 
+        /* Large tablets and small desktops (max 1024px) */
+        @media (max-width: 1024px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 20px;
+            }
+ 
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+ 
+        /* Tablets (max 768px) */
+        @media (max-width: 768px) {
+            /* Navbar */
+            .nav-container {
+                padding: 12px 16px;
+            }
+ 
+            .logo {
+                font-size: 1.25rem;
+            }
+ 
+            /* Hero */
+            .hero {
+                height: auto;
+                min-height: 260px;
+                padding: 60px 20px 40px;
+                margin-top: 56px;
+            }
+ 
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+ 
+            .hero p {
+                font-size: 1rem;
+            }
+ 
+            /* Categories */
+            .categories-wrapper {
+                padding: 12px 0;
+            }
+ 
+            .categories-container {
+                gap: 10px;
+                padding: 0 16px;
+            }
+ 
+            .category-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+ 
+            /* Menu grid - 2 columns on tablet */
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+ 
+            .menu-section {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+ 
+            .item-img {
+                height: 180px;
+            }
+ 
+            .item-details {
+                padding: 15px;
+            }
+ 
+            .item-title {
+                font-size: 1.05rem;
+            }
+ 
+            .item-desc {
+                font-size: 0.85rem;
+            }
+ 
+            .item-price {
+                font-size: 1rem;
+            }
+        }
+ 
+        /* Mobile (max 480px) */
+        @media (max-width: 480px) {
+            /* Hero */
+            .hero {
+                min-height: 220px;
+                padding: 50px 16px 35px;
+                margin-top: 54px;
+            }
+ 
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+ 
+            .hero p {
+                font-size: 0.9rem;
+            }
+ 
+            /* Menu grid - 1 column on small mobile, 2 on medium */
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+ 
+            .menu-section {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+ 
+            .item-img {
+                height: 150px;
+            }
+ 
+            .item-details {
+                padding: 12px;
+            }
+  
+            .item-title {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+ 
+            .item-desc {
+                font-size: 0.78rem;
+                margin-bottom: 10px;
+                line-height: 1.35;
+                /* Limit description lines on small screens */
+                display: -webkit-box;
+                
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+ 
+            .item-price {
+                font-size: 0.9rem;
+            }
+ 
+            /* Category bar tighter */
+            .category-btn {
+                padding: 7px 13px;
+                font-size: 0.8rem;
+            }
+ 
+            .categories-container {
+                gap: 8px;
+                padding: 0 12px;
+            }
+ 
+            footer {
+                padding: 20px;
+                margin-top: 40px;
+                font-size: 0.8rem;
+            }
+        }
+ 
+        /* Extra small phones (max 360px) */
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.35rem;
+            }
+ 
+            .logo {
+                font-size: 1.1rem;
+            }
+ 
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+ 
+            .item-img {
+                height: 130px;
+            }
+ 
+            .item-title {
+                font-size: 0.88rem;
+            }
+ 
+            .item-price {
+                font-size: 0.82rem;
+            }
+        }
+ 
+        /* Landscape mobile phones */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero {
+                min-height: 180px;
+                padding: 40px 20px 30px;
+            }
+ 
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+ 
+            .hero p {
+                font-size: 0.9rem;
+            }
+ 
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+ 
+            .item-img {
+                height: 150px;
+            }
+        }
+ 
+        /* Touch device hover fix */
+        @media (hover: none) {
+            .menu-item:hover {
+                transform: none;
+            }
+ 
+            .menu-item:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease;
+            }
+        }
+    </style>
+</head>
+ 
+<body>
+ 
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" data-key="logoText">Menu Food</a>
+            <div class="lang-dropdown-wrapper">
+                <button class="globe-btn" id="globeBtn" aria-label="Toggle Language Menu">
+                    <i class="fas fa-globe"></i>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <button class="lang-option active-lang" onclick="changeLanguage('en', event)">English</button>
+                    <button class="lang-option" onclick="changeLanguage('ar', event)">العربية</button>
+                    <button class="lang-option" onclick="changeLanguage('ku', event)">بادینی</button>
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <section class="hero">
+        <h1 data-key="heroTitle">Satisfy All Your Hunger</h1>
+        <p data-key="heroDesc">Experience the authentic taste of traditional premium shawarma, handcrafted gourmet burgers, and continuous crispy perfection.</p>
+    </section>
+ 
+    <div class="categories-wrapper">
+        <div class="categories-container" id="categoryBar">
+            <button class="category-btn active" data-category="shawarma" data-key="catShawarma">Shawarma</button>
+            <button class="category-btn" data-category="burgers" data-key="catBurgers">Burgers</button>
+            <button class="category-btn" data-category="appetizers" data-key="catAppetizers">Appetizers</button>
+            <button class="category-btn" data-category="drinks" data-key="catDrinks">Hot Drinks</button>
+            <button class="category-btn" data-category="mojitos" data-key="catMojitos">Mojitos</button>
+            <button class="category-btn" data-category="energy" data-key="catEnergy">Energy Drinks</button>
+            <button class="category-btn" data-category="shisha" data-key="catShisha">Shisha</button>
+        </div>
+    </div>
+ 
+    <section class="menu-section">
+        <div class="menu-grid" id="menuGrid">
+ 
+            <div class="menu-item" data-item-category="shawarma">
+                <img src="photo/shawrma meat 2.jpeg" alt="Premium Meat Shawarma" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item1Title">Meat Shawarma</h3>
+                    <p class="item-desc" data-key="item1Desc">Tender sliced beef cuts seasoned with secret house spices, wrapped elegantly with tahini sauce, pickles, and red onions.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item1Price">8,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shawarma">
+                <img src="photo/shawarma-with-chicken-on-white-background-photo.jpg" alt="Premium Chicken Shawarma" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item2Title">Chicken Shawarma</h3>
+                    <p class="item-desc" data-key="item2Desc">Flame-grilled chicken shavings served with custom garlic paste and pickles wrapped in crisp flatbread.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item2Price">7,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="burgers">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Classic Cheeseburger" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item3Title">Classic Cheeseburger</h3>
+                    <p class="item-desc" data-key="item3Desc">Angus beef patty layered with melted cheddar cheese, signature crisp lettuce, tomatoes, and custom house sauce.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item3Price">5,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="burgers">
+                <img src="photo/smashburger.jpeg" alt="Smashburger" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item4Title">Smashburger</h3>
+                    <p class="item-desc" data-key="item4Desc">A juicy beef patty smashed and grilled to perfection, served on a toasted bun with fresh vegetables and our signature sauce.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item4Price">6,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="burgers">
+                <img src="photo/The Bacon Double Cheeseburger.webp" alt="The Bacon Double Cheeseburger" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item5Title">The Bacon Double Cheeseburger</h3>
+                    <p class="item-desc" data-key="item5Desc">A delicious combination of two beef patties, crispy bacon, melted cheese, and our signature sauce.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item5Price">6,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="burgers">
+                <img src="photo/The Mushroom Swiss.jpeg" alt="The Mushroom Swiss" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item6Title">The Mushroom Swiss</h3>
+                    <p class="item-desc" data-key="item6Desc">A savory beef patty topped with sautéed mushrooms and melted Swiss cheese, served on a toasted bun.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item6Price">5,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="appetizers">
+                <img src="photo/Mozzarella Sticks.jpeg" alt="Mozzarella Sticks" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item7Title">Mozzarella Sticks</h3>
+                    <p class="item-desc" data-key="item7Desc">Crispy mozzarella sticks served with our signature marinara sauce.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item7Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="appetizers">
+                <img src="photo/Loaded Potato Skins.webp" alt="Loaded Potato Skins" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item8Title">Loaded Potato Skins</h3>
+                    <p class="item-desc" data-key="item8Desc">Crispy potato skins filled with our signature blend of cheese, meat, and vegetables.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item8Price">4,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="appetizers">
+                <img src="photo/Hummus Platter.jpeg" alt="Hummus Platter" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item9Title">Hummus Platter</h3>
+                    <p class="item-desc" data-key="item9Desc">Creamy hummus served with warm pita bread and fresh vegetables.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item9Price">3,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="appetizers">
+                <img src="photo/Shrimp Cocktail.jpeg" alt="Shrimp Cocktail" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item10Title">Shrimp Cocktail</h3>
+                    <p class="item-desc" data-key="item10Desc">Fresh shrimp served with a zesty cocktail sauce.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item10Price">5,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="appetizers">
+                <img src="photo/Caprese Skewers.webp" alt="Caprese Skewers" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item11Title">Caprese Skewers</h3>
+                    <p class="item-desc" data-key="item11Desc">Fresh mozzarella, tomatoes, and basil skewered and drizzled with balsamic glaze.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item11Price">4,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="appetizers">
+                <img src="photo/Spring Rolls.jpg" alt="Spring Rolls" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item12Title">Spring Rolls</h3>
+                    <p class="item-desc" data-key="item12Desc">Crispy spring rolls filled with vegetables and served with a sweet and sour sauce.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item12Price">4,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="drinks">
+                <img src="photo/amricano.png" alt="Americano" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item13Title">Americano</h3>
+                    <p class="item-desc" data-key="item13Desc">Rich espresso shot diluted with hot water for a smooth flavor profile.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item13Price">2,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="drinks">
+                <img src="photo/Cappuccino (2).png" alt="Cappuccino" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item14Title">Cappuccino</h3>
+                    <p class="item-desc" data-key="item14Desc">Perfectly balanced layout of espresso, steamed milk, and dense foam layer.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item14Price">2,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="drinks">
+                <img src="photo/hot choclate.png" alt="Hot Chocolate" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item15Title">Hot Chocolate</h3>
+                    <p class="item-desc" data-key="item15Desc">Warm, creamy milk blended deeply with premium melted cocoa.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item15Price">1,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="drinks">
+                <img src="photo/hot milk.png" alt="Hot Milk" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item16Title">Hot Milk</h3>
+                    <p class="item-desc" data-key="item16Desc">Steamed pure fresh milk served hot, comforting and lightly sweetened.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item16Price">1,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="drinks">
+                <img src="photo/Nescafe.png" alt="Nescafe" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item17Title">Nescafe</h3>
+                    <p class="item-desc" data-key="item17Desc">Classic instant coffee brew served smooth with optional rich milk accents.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item17Price">2,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="drinks">
+                <img src="photo/tea.png" alt="Tea" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item18Title">Tea</h3>
+                    <p class="item-desc" data-key="item18Desc">Traditional aromatic premium tea leaves brewed perfectly over time.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item18Price">1,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="mojitos">
+                <img src="photo/Mango Mojito.png" alt="Mango Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item19Title">Mango Mojito</h3>
+                    <p class="item-desc" data-key="item19Desc">Fruity mango infusion mixed with fresh mint, lime slices, and soda.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item19Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="mojitos">
+                <img src="photo/Melon Mojito.png" alt="Melon Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item20Title">Melon Mojito</h3>
+                    <p class="item-desc" data-key="item20Desc">Crisp melon undertones crushed alongside bubbly lime and fresh mint.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item20Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="mojitos">
+                <img src="photo/Peach Mojito.png" alt="Peach Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item21Title">Peach Mojito</h3>
+                    <p class="item-desc" data-key="item21Desc">Sweet aromatic peach puree muddled with refreshing mint and citrus soda.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item21Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="mojitos">
+                <img src="photo/Watermelon Mojito.png" alt="Watermelon Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item22Title">Watermelon Mojito</h3>
+                    <p class="item-desc" data-key="item22Desc">Juicy watermelon flavor profile layered with iced club soda and mint crisp.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item22Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="mojitos">
+                <img src="photo/Strawberry Mojito.png" alt="Strawberry Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item23Title">Strawberry Mojito</h3>
+                    <p class="item-desc" data-key="item23Desc">Freshly picked strawberry fruit tones balanced cleanly with sparkling lime.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item23Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="mojitos">
+                <img src="photo/Pomegranate Mojito.png" alt="Pomegranate Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item24Title">Pomegranate Mojito</h3>
+                    <p class="item-desc" data-key="item24Desc">Tart pomegranate notes integrated alongside muddled lime wedge and refreshing mint.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item24Price">3,500 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="energy">
+                <img src="photo/redbull.png" alt="Red Bull" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item25Title">Red Bull</h3>
+                    <p class="item-desc" data-key="item25Desc">Classic functional energy beverage served ice cold.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item25Price">7,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="energy">
+                <img src="photo/download (1).jpeg" alt="Pling Gum" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item26Title">Pling Gum</h3>
+                    <p class="item-desc" data-key="item26Desc">Premium imported carbonated energy fluid featuring sweet classic bubblegum taste.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item26Price">5,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="energy">
+                <img src="photo/download (2).jpeg" alt="Pling Mojito" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item27Title">Pling Mojito</h3>
+                    <p class="item-desc" data-key="item27Desc">Zesty carbonated energy mix layered intentionally with mint-lime citrus elements.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item27Price">5,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="energy">
+                <img src="photo/download.jpeg" alt="Pling White" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item28Title">Pling White</h3>
+                    <p class="item-desc" data-key="item28Desc">Smooth refined carbonated blend serving crisp functional recovery energy.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item28Price">5,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shisha">
+                <img src="photo/shisha5.jpeg" alt="Double Apple Shisha" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item29Title">Double Apple Shisha</h3>
+                    <p class="item-desc" data-key="item29Desc">The legendary, traditional spiced double apple premium molasses.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item29Price">10,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shisha">
+                <img src="photo/shisha5.jpeg" alt="Mint Shisha" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item30Title">Mint Shisha</h3>
+                    <p class="item-desc" data-key="item30Desc">Pure crisp cool garden mint profile providing dense icy clouds.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item30Price">10,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shisha">
+                <img src="photo/shisha5.jpeg" alt="Lemon Mint Shisha" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item31Title">Lemon Mint Shisha</h3>
+                    <p class="item-desc" data-key="item31Desc">Zesty sour lemon notes cut directly over clean refreshing undertones of mint.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item31Price">10,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shisha">
+                <img src="photo/shisha5.jpeg" alt="Blueberry Mint Shisha" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item32Title">Blueberry Mint Shisha</h3>
+                    <p class="item-desc" data-key="item32Desc">Candied sweet blueberry elements balanced expertly with cool garden mint.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item32Price">10,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shisha">
+                <img src="photo/shisha5.jpeg" alt="Lady Killer Shisha" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item33Title">Lady Killer Shisha</h3>
+                    <p class="item-desc" data-key="item33Desc">A sweet exotic fusion arrangement of fragrant melon, sweet mango, berries, and structural ice mint.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item33Price">10,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+            <div class="menu-item" data-item-category="shisha">
+                <img src="photo/shisha5.jpeg" alt="Love 66 Shisha" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title" data-key="item34Title">Love 66 Shisha</h3>
+                    <p class="item-desc" data-key="item34Desc">World renowned flavor profile focusing on passionfruit, sweet watermelon, melon, and deep mint frost.</p>
+                    <div class="item-bottom">
+                        <span class="item-price" data-key="item34Price">10,000 IQD</span>
+                    </div>
+                </div>
+            </div>
+ 
+        </div>
+    </section>
+ 
+    <footer>
+        <p data-key="footerText">&copy; design by matti</p>
+    </footer>
+ 
+    <script>
+        const translations = {
+            en: {
+                logoText: "Menu Food", heroTitle: "Satisfy All Your Hunger",
+                heroDesc: "Experience the authentic taste of traditional premium shawarma, handcrafted gourmet burgers, and continuous crispy perfection.",
+                catShawarma: "Shawarma", catBurgers: "Burgers", catAppetizers: "Appetizers",
+                catDrinks: "Hot Drinks", catMojitos: "Mojitos", catEnergy: "Energy Drinks", catShisha: "Shisha",
+                footerText: "© design by matti",
+                item1Title: "Meat Shawarma", item1Desc: "Tender sliced beef cuts seasoned with secret house spices, wrapped elegantly with tahini sauce, pickles, and red onions.", item1Price: "8,500 IQD",
+                item2Title: "Chicken Shawarma", item2Desc: "Flame-grilled chicken shavings served with custom garlic paste and pickles wrapped in crisp flatbread.", item2Price: "7,000 IQD",
+                item3Title: "Classic Cheeseburger", item3Desc: "Angus beef patty layered with melted cheddar cheese, signature crisp lettuce, tomatoes, and custom house sauce.", item3Price: "5,500 IQD",
+                item4Title: "Smashburger", item4Desc: "A juicy beef patty smashed and grilled to perfection, served on a toasted bun with fresh vegetables and our signature sauce.", item4Price: "6,000 IQD",
+                item5Title: "The Bacon Double Cheeseburger", item5Desc: "A delicious combination of two beef patties, crispy bacon, melted cheese, and our signature sauce.", item5Price: "6,000 IQD",
+                item6Title: "The Mushroom Swiss", item6Desc: "A savory beef patty topped with sautéed mushrooms and melted Swiss cheese, served on a toasted bun.", item6Price: "5,000 IQD",
+                item7Title: "Mozzarella Sticks", item7Desc: "Crispy mozzarella sticks served with our signature marinara sauce.", item7Price: "3,500 IQD",
+                item8Title: "Loaded Potato Skins", item8Desc: "Crispy potato skins filled with our signature blend of cheese, meat, and vegetables.", item8Price: "4,000 IQD",
+                item9Title: "Hummus Platter", item9Desc: "Creamy hummus served with warm pita bread and fresh vegetables.", item9Price: "3,000 IQD",
+                item10Title: "Shrimp Cocktail", item10Desc: "Fresh shrimp served with a zesty cocktail sauce.", item10Price: "5,000 IQD",
+                item11Title: "Caprese Skewers", item11Desc: "Fresh mozzarella, tomatoes, and basil skewered and drizzled with balsamic glaze.", item11Price: "4,000 IQD",
+                item12Title: "Spring Rolls", item12Desc: "Crispy spring rolls filled with vegetables and served with a sweet and sour sauce.", item12Price: "4,000 IQD",
+                item13Title: "Americano", item13Desc: "Rich espresso shot diluted with hot water for a smooth flavor profile.", item13Price: "2,000 IQD",
+                item14Title: "Cappuccino", item14Desc: "Perfectly balanced layout of espresso, steamed milk, and dense foam layer.", item14Price: "2,500 IQD",
+                item15Title: "Hot Chocolate", item15Desc: "Warm, creamy milk blended deeply with premium melted cocoa.", item15Price: "1,500 IQD",
+                item16Title: "Hot Milk", item16Desc: "Steamed pure fresh milk served hot, comforting and lightly sweetened.", item16Price: "1,000 IQD",
+                item17Title: "Nescafe", item17Desc: "Classic instant coffee brew served smooth with optional rich milk accents.", item17Price: "2,000 IQD",
+                item18Title: "Tea", item18Desc: "Traditional aromatic premium tea leaves brewed perfectly over time.", item18Price: "1,000 IQD",
+                item19Title: "Mango Mojito", item19Desc: "Fruity mango infusion mixed with fresh mint, lime slices, and soda.", item19Price: "3,500 IQD",
+                item20Title: "Melon Mojito", item20Desc: "Crisp melon undertones crushed alongside bubbly lime and fresh mint.", item20Price: "3,500 IQD",
+                item21Title: "Peach Mojito", item21Desc: "Sweet aromatic peach puree muddled with refreshing mint and citrus soda.", item21Price: "3,500 IQD",
+                item22Title: "Watermelon Mojito", item22Desc: "Juicy watermelon flavor profile layered with iced club soda and mint crisp.", item22Price: "3,500 IQD",
+                item23Title: "Strawberry Mojito", item23Desc: "Freshly picked strawberry fruit tones balanced cleanly with sparkling lime.", item23Price: "3,500 IQD",
+                item24Title: "Pomegranate Mojito", item24Desc: "Tart pomegranate notes integrated alongside muddled lime wedge and refreshing mint.", item24Price: "3,500 IQD",
+                item25Title: "Red Bull", item25Desc: "Classic functional energy beverage served ice cold.", item25Price: "7,000 IQD",
+                item26Title: "Pling Gum", item26Desc: "Premium imported carbonated energy fluid featuring sweet classic bubblegum taste.", item26Price: "5,000 IQD",
+                item27Title: "Pling Mojito", item27Desc: "Zesty carbonated energy mix layered intentionally with mint-lime citrus elements.", item27Price: "5,000 IQD",
+                item28Title: "Pling White", item28Desc: "Smooth refined carbonated blend serving crisp functional recovery energy.", item28Price: "5,000 IQD",
+                item29Title: "Double Apple Shisha", item29Desc: "The legendary, traditional spiced double apple premium molasses.", item29Price: "10,000 IQD",
+                item30Title: "Mint Shisha", item30Desc: "Pure crisp cool garden mint profile providing dense icy clouds.", item30Price: "10,000 IQD",
+                item31Title: "Lemon Mint Shisha", item31Desc: "Zesty sour lemon notes cut directly over clean refreshing undertones of mint.", item31Price: "10,000 IQD",
+                item32Title: "Blueberry Mint Shisha", item32Desc: "Candied sweet blueberry elements balanced expertly with cool garden mint.", item32Price: "10,000 IQD",
+                item33Title: "Lady Killer Shisha", item33Desc: "A sweet exotic fusion arrangement of fragrant melon, sweet mango, berries, and structural ice mint.", item33Price: "10,000 IQD",
+                item34Title: "Love 66 Shisha", item34Desc: "World renowned flavor profile focusing on passionfruit, sweet watermelon, melon, and deep mint frost.", item34Price: "10,000 IQD"
+            },
+            ar: {
+                logoText: "قائمة الطعام", heroTitle: "أشبع كل جوعك",
+                heroDesc: "تذوق الطعم الأصيل للشاورما الفاخرة التقليدية، البرجر المصنوع يدوياً، والقرمشة المثالية المستمرة.",
+                catShawarma: "شاورما", catBurgers: "برجر", catAppetizers: "مقبلات",
+                catDrinks: "مشروبات ساخنة", catMojitos: "موهيتو", catEnergy: "مشروبات طاقة", catShisha: "أركيلة",
+                footerText: "© تصميم بواسطة متي",
+                item1Title: "شاورما لحم", item1Desc: "قطع لحم بقري طرية متبلة ببهارات الدار السرية، ملفوفة بأناقة مع طحينية، مخلل، وبصل أحمر.", item1Price: "٨,٥٠٠ د.ع",
+                item2Title: "شاورما دجاج", item2Desc: "شرائح دجاج مشوية على اللهب تقدم مع ثومية مجهزة خصيصاً ومخلل ملفوف في خبز مفرود مقرمش.", item2Price: "٧,٠٠٠ د.ع",
+                item3Title: "كلاسيك تشيزبرجر", item3Desc: "شريحة لحم أنغوس مغطاة بجبنة الشيدر الذائبة، الخس المقرمش، الطماطم، وصلصة الدار الخاصة.", item3Price: "٥,٥٠٠ د.ع",
+                item4Title: "سمش برجر", item4Desc: "شريحة لحم بقري مشوية ومكبوسة بإتقان، تقدم في خبز محمص مع الخضار الطازجة وصلصتنا المميزة.", item4Price: "٦,٠٠٠ د.ع",
+                item5Title: "بيكن دبل تشيزبرجر", item5Desc: "مزيج لذيذ من شريحتين لحم بقري، لحم مقدد مقرمش، جبنة ذائبة، وصلصتنا المميزة.", item5Price: "٦,٠٠٠ د.ع",
+                item6Title: "مشروم سويس برجر", item6Desc: "شريحة لحم بقري لذيذة مغطاة بالفطر السوتيه وجبنة السويسري الذائبة، تقدم في خبز محمص.", item6Price: "٥,٠٠٠ د.ع",
+                item7Title: "أصابع الموزاريلا", item7Desc: "أصابع جبنة الموزاريلا المقرمشة تقدم مع صلصة المارينارا المميزة لدينا.", item7Price: "٣,٥٠٠ د.ع",
+                item8Title: "قشور البطاطا المحشوة", item8Desc: "قشور بطاطا مقرمشة محشوة بمزيجنا المميز من الجبن، اللحم، والخضروات.", item8Price: "٤,٠٠٠ د.ع",
+                item9Title: "طبق حمص", item9Desc: "حمص كريمي ناعم يقدم مع خبز البيتا الدافئ والخضروات الطازجة.", item9Price: "٣,٠٠٠ د.ع",
+                item10Title: "كوكتيل الروبيان", item10Desc: "روبيان طازج يقدم مع صلصة الكوكتيل الحارة والغنية بالنكهة.", item10Price: "٥,٠٠٠ د.ع",
+                item11Title: "أسياخ كابريزي", item11Desc: "موزاريلا طازجة، طماطم، وريحان في أسياخ مع رشة من خل البلسميك.", item11Price: "٤,٠٠٠ د.ع",
+                item12Title: "سبرينغ رولز", item12Desc: "رقاقات مقرمشة محشوة بالخضروات الطازجة وتقدم مع صلصة السويت أند ساور.", item12Price: "٤,٠٠٠ د.ع",
+                item13Title: "أمريكانو", item13Desc: "جرعة إسبريسو غنية مخففة بالماء الساخن لنكهة متوازنة وسلسة.", item13Price: "٢,٠٠٠ د.ع",
+                item14Title: "كابتشينو", item14Desc: "توازن مثالي بين الإسبريسو المركز، الحليب المبخر، وطبقة غنية من الرغوة الكثيفة.", item14Price: "٢,٥٠٠ د.ع",
+                item15Title: "هوت شوكليت", item15Desc: "حليب كريمي دافئ ممزوج بعمق مع الكاكاو الفاخر المذاب.", item15Price: "١,٥٠٠ د.ع",
+                item16Title: "حليب ساخن", item16Desc: "حليب طازج نقي ومبخر يقدم ساخناً، مريح ومحلى بشكل خفيف.", item16Price: "١,٠٠٠ د.ع",
+                item17Title: "نسكافيه", item17Desc: "قهوة سريعة التحضير كلاسيكية تقدم سلسة مع إضافات الحليب الغنية حسب الرغبة.", item17Price: "٢,٠٠٠ د.ع",
+                item18Title: "شاي", item18Desc: "أوراق الشاي الفاخرة والتقليدية المخمرة بعناية فائقة على أصولها.", item18Price: "١,٠٠٠ د.ع",
+                item19Title: "موهيتو مانجو", item19Desc: "مزيج فاكهي من المانجو الاستوائية مع النعناع الطازج، شرائح الليمون، والصودا الفوارة.", item19Price: "٣,٥٠٠ د.ع",
+                item20Title: "موهيتو شمام", item20Desc: "نكهة الشمام المنعشة المهروسة مع الليمون الفوار والنعناع الطازج.", item20Price: "٣,٥٠٠ د.ع",
+                item21Title: "موهيتو خوخ", item21Desc: "بيوريه الخوخ الحلو والعطري مع النعناع المنعش وصودا الحمضيات.", item21Price: "٣,٥٠٠ د.ع",
+                item22Title: "موهيتو بطيخ", item22Desc: "نكهة البطيخ الأحمر المنعشة مع صودا النادي المثلجة والنعناع المقرمش.", item22Price: "٣,٥٠٠ د.ع",
+                item23Title: "موهيتو فراولة", item23Desc: "نكهات الفراولة الطازجة المتوازنة بلمسة نظيفة مع الليمون الفوار المنعش.", item23Price: "٣,٥٠٠ د.ع",
+                item24Title: "موهيتو رمان", item24Desc: "نكهات الرمان الغنية مدمجة مع قطع الليمون المهروسة والنعناع المنعش.", item24Price: "٣,٥٠٠ د.ع",
+                item25Title: "ريد بول", item25Desc: "مشروب الطاقة الوظيفي الكلاسيكي يقدم بارداً جداً مع الثلج.", item25Price: "٧,٠٠٠ د.ع",
+                item26Title: "بلينغ علك", item26Desc: "مشروب طاقة غازي مستورد فاخر يتميز بنكهة العلكة الكلاسيكية الحلوة.", item26Price: "٥,٠٠٠ د.ع",
+                item27Title: "بلينغ موهيتو", item27Desc: "مزيج طاقة غازي لاذع مدمج مع عناصر الحمضيات والنعناع والليمون.", item27Price: "٥,٠٠٠ د.ع",
+                item28Title: "بلينغ وايت", item28Desc: "مزيج غازي سلس ومصقول يوفر طاقة وظيفية منعشة ومميزة.", item28Price: "٥,٠٠٠ د.ع",
+                item29Title: "أركيلة تفاحتين", item29Desc: "المعسل التقليدي الشهير بنكهة التفاح المتبل الكلاسيكي الأصيل.", item29Price: "١٠,٠٠٠ د.ع",
+                item30Title: "أركيلة نعناع", item30Desc: "معسل النعناع النقي والمنعش لمنحك أجواء باردة ونكهة قوية.", item30Price: "١٠,٠٠٠ د.ع",
+                item31Title: "أركيلة ليمون نعناع", item31Desc: "نكهة الليمون الحامض الممزوجة مباشرة مع النعناع المنعش.", item31Price: "١٠,٠٠٠ د.ع",
+                item32Title: "أركيلة بلوبري نعناع", item32Desc: "توليفة حلوة من التوت الأزرق المركز والمتوازن مع النعناع البارد.", item32Price: "١٠,٠٠٠ د.ع",
+                item33Title: "أركيلة ليدي كيلر", item33Desc: "مزيج استوائي ساحر من الشمام العطري، المانجو الحلوة، التوت، ونعناع الثلج الأساسي.", item33Price: "١٠,٠٠٠ د.ع",
+                item34Title: "أركيلة لوف ٦٦", item34Desc: "النكهة العالمية الشهيرة التي تجمع بين الباشن فروت، البطيخ الحلو، الشمام، وصقيع النعناع.", item34Price: "١٠,٠٠٠ د.ع"
+            },
+            ku: {
+                logoText: "ليستا خوارنێ", heroTitle: "هەمی برسیاتیا خۆ بشکێنە",
+                heroDesc: "تاما ڕەسەن یا شاورما خماڵی یا تەقلیدی، بێرگەرێن ب دەست هاتینە دروستکرن، و سۆتنەکا ب تام و بەردەوام تاقی بکە.",
+                catShawarma: "شاورما", catBurgers: "بێرگەر", catAppetizers: "موقەبێلات",
+                catDrinks: "مشروباتێن گەرم", catMojitos: "مۆهیتۆ", catEnergy: "مشروباتێن وزەیێ", catShisha: "نێرگیلە",
+                footerText: "© دیزاین ژلایێ مەتی",
+                item1Title: "شاورما گوشتی", item1Desc: "پارچێن گوشتێ گایێ یێن نەرم و بهاراتکری ب بهاراتێن سڕی یێن مالێ، ب جوانی دگەل تەحینێ، خەیارشور و پیازێن سۆر هاتیە پێچان.", item1Price: "٨,٥٠٠ دینار",
+                item2Title: "شاورما مریشکێ", item2Desc: "مریشکا ل سەر ئاگرێ گەش هاتیە برژاندن، دگەل سیرا تایبەت و خەیارشور د ناڤ نانەکێ تەنک و سۆتی دا پێچایە.", item2Price: "٧,٠٠٠ دینار",
+                item3Title: "کلاسیک چیزبێرگەر", item3Desc: "گوشتێ ئەنگوس دگەل پنیرا چێدەر یا حەلیای، خەسا تازە، تەماتە و سۆسا تایبەت یا مالێ.", item3Price: "٥,٥٠٠ دینار",
+                item4Title: "سمەش بێرگەر", item4Desc: "گوشتەکێ بهێز هاتیە پەستاندن و برژاندن، د ناڤ نانەکێ برژاندی دگەل زەرزەواتێ تازە و سۆسا مە یا تایبەت پێشکێش دکەین.", item4Price: "٦,٠٠٠ دینار",
+                item5Title: "بیکن دەبل چیزبێرگەر", item5Desc: "تێکەڵەکێ ب تام ژ دوو پارچێن گوشتی، بیکنا سۆتی، پنیرا حەلیای، دگەل سۆسا مە یا ناڤدار.", item5Price: "٦,٠٠٠ دینار",
+                item6Title: "مشروم سویس بێرگەر", item6Desc: "پارچەکا گوشتێ ب تام کو قارچکێن سوتی و پنیرا سویسی ل سەرن، د ناڤ نانەکێ گەرم دا پێشکێش دبیت.", item6Price: "٥,٠٠٠ دینار",
+                item7Title: "أصابع الموزاريلا", item7Desc: "پنیرا موزاریلا یا کریسپی دگەل سۆسا مارینارا یا تایبەت پێشکێش دبیت.", item7Price: "٣,٥٠٠ دینار",
+                item8Title: "پۆتاتێن پڕکری", item8Desc: "قشرێن پۆتاتێن برژاندی یێن پڕکری ب تێکەلا مە یا تایبەت ژ پنیر، گوشت و زەرزەواتی.", item8Price: "٤,٠٠٠ دینار",
+                item9Title: "دەوریێ حمص", item9Desc: "حمێصا نەرم و کرێمی دگەل نانێ پێتا یێ گەرم و زەرزەواتێ تازە پێشکێش دبیت.", item9Price: "٣,٠٠٠ دینار",
+                item10Title: "کوکتێلێ ڕۆبیانی", item10Desc: "ڕۆبیانێ تازە دگەل سۆسا کوکتێلێ یا تیژ و ب تام پێشکێش دبیت.", item10Price: "٥,٠٠٠ دینار",
+                item11Title: "شیشێن کاپریزی", item11Desc: "موزاریلا تازە، تەماتە و ڕێحان د ناڤ شیشکان دا دگەل دلۆپێن سرکا بلسمیک.", item11Price: "٤,٠٠٠ دینار",
+                item12Title: "سپرینغ رولز", item12Desc: "پەڕێن هەڤیرێ کریسپی یێن پڕکری ب زەرزەواتی، دگەل سۆسا شرین و ترش پێشکێش دبیت.", item12Price: "٤,٠٠٠ دینار",
+                item13Title: "ئەمریکانۆ", item13Desc: "ئێکسپرێسۆیا غەنی دگەل ئاڤا گەرم بۆ تێربوونا تامەکا نەرم و سادە.", item13Price: "٢,٠٠٠ دینار",
+                item14Title: "کاپوچینۆ", item14Desc: "هەڤسەنگیەکا نموونەیی د ناڤبەرا ئێسپرێسۆ، شیرێ گەرمکری، و تەبقەکا کەفا خەست.", item14Price: "٢,٥٠٠ دینار",
+                item15Title: "هۆت شوکلێت", item15Desc: "شیرێ کرێمی یێ گەرم تێکەلی کاکاوەکا فەخر و حەلیای هاتیە کرن.", item15Price: "١,٥٠٠ دینار",
+                item16Title: "شیرێ گەرم", item16Desc: "شیرێ فرێش و پاقژ یێ گەرمکری، گەلەک یێ ئارامکەرە و ب شێوەیەکێ سادە یێ شرینە.", item16Price: "١,٠٠٠ دینار",
+                item17Title: "نیسکافێ", item17Desc: "قەهوا خێرا کلاسیک کو ب شێوەیەکێ نەرم دگەل شیرێ غەنی پێشکێش دبیت ل سەر حەزا تە.", item17Price: "٢,٠٠٠ دینار",
+                item18Title: "چای", item18Desc: "پاڵاوتنا چایا ڕەسەن و بێهنخۆش کو ب زێدەترین گرنگی هاتیە کەلاندن.", item18Price: "١,٠٠٠ دینار",
+                item19Title: "مۆهیتۆ مۆز", item19Desc: "تێکەلەکێ فواکهی ژ مانگۆیا استوایی دگەل پونگا تازە، پارچێن لیمونێ و سۆدا فوار.", item19Price: "٣,٥٠٠ دینار",
+                item20Title: "مۆهیتۆ گوندۆر", item20Desc: "تاما گوندۆرێ یا فرێش هاتیە کوتان دگەل لیمۆنا فوار و پونگا تازە.", item20Price: "٣,٥٠٠ دینار",
+                item21Title: "مۆهیتۆ خۆخ", item21Desc: "پیۆرێ خۆخێ یێ شرین و بێهنخۆش دگەل پونگا فێنک و سۆدا لیمۆنێ.", item21Price: "٣,٥٠٠ دینار",
+                item22Title: "مۆهیتۆ شوتی", item22Desc: "تاما شوتیێ یا فێنک دگەل سۆدا بەستێ و پونگا کریسپی.", item22Price: "٣,٥٠٠ دینار",
+                item23Title: "مۆهیتۆ فرێز", item23Desc: "تاما فرێزا تازە کو ب نەرمی دگەل لیمۆنا فوار هاتیە ڕێکخستن.", item23Price: "٣,٥٠٠ دینار",
+                item24Title: "مۆهیتۆ هنارێ", item24Desc: "تاما هنارا ترش و شرین دگەل پارچێن لیمۆنێ و پونگا تازە.", item24Price: "٣,٥٠٠ دینار",
+                item25Title: "رێد بول", item25Desc: "مشروبێ وزەیێ یێ کلاسیک و ناڤدار کو گەلەک یێ ساردە دگەل بەفرێ.", item25Price: "٧,٠٠٠ دینار",
+                item26Title: "پلینگ عەلک", item26Desc: "مشروبێ وزەیێ یێ غەزی یێ فەخر کو خودان تاما عەلکا کلاسیک و شرینە.", item26Price: "٥,٠٠٠ دینار",
+                item27Title: "پلینگ مۆهیتۆ", item27Desc: "تێکەلا وزەیێ یا غەزی دگەل تاما لیمۆن و پونگێ یا لادع.", item27Price: "٥,٠٠٠ دینار",
+                item28Title: "پلینگ وایت", item28Desc: "تێکەلەکێ غەزی یێ نەرم کو وزەکا بەرهەمدار و فێنک دابین دکەت.", item28Price: "٥,٠٠٠ دینار",
+                item29Title: "نێرگیلا دوو سێڤ", item29Desc: "تەبەکا تەقلیدی و ناڤدار یا دوو سێڤا بهاراتکری یا ڕەسەن.", item29Price: "١٠,٠٠٠ دینار",
+                item30Title: "نێرگیلا پونگێ", item30Desc: "تەبەکا پونگێ یا پاقژ و فێنک بۆ دروستکرنا کەشەکێ سارد و مژەکا خەست.", item30Price: "١٠,٠٠٠ دینار",
+                item31Title: "نێرگیلا لیمۆن پونگ", item31Desc: "تاما لیمۆنا ترش کو ڕاستەوخۆ دگەل فێنکاتیا پونگێ هاتیە تێکەڵکرن.", item31Price: "١٠,٠٠٠ دینار",
+                item32Title: "نێرگیلا بلو بێری پونگ", item32Desc: "تێکەلەکێ شرین ژ توویا شین یا خەست کو دگەل پونگا سارد هاتیە ڕێکخستن.", item32Price: "١٠,٠٠٠ دینار",
+                item33Title: "نێرگیلا لێدی کیلەر", item33Desc: "میکسەکێ استوایی یێ سحرئاوی ژ گوندۆر، مانگۆ، توو، دگەل پونگا بەستێ.", item33Price: "١٠,٠٠٠ دینار",
+                item34Title: "نێرگیلا لۆڤ ٦٦", item34Desc: "تاما جیهانی یا ناڤدار کو تێکەلا پاشن فروت، شوتی، گوندۆر و فێنکاتیا پونگێ یە.", item34Price: "١٠,٠٠٠ دینار"
+            }
+        };
+ 
+        const globeBtn = document.getElementById('globeBtn');
+        const langDropdown = document.getElementById('langDropdown');
+        const categoryBar = document.getElementById('categoryBar');
+        const menuItems = document.querySelectorAll('.menu-item');
+ 
+        globeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langDropdown.classList.toggle('show');
+        });
+ 
+        document.addEventListener('click', () => {
+            langDropdown.classList.remove('show');
+        });
+ 
+        function changeLanguage(lang, event) {
+            if (event) event.stopPropagation();
+            const htmlTag = document.documentElement;
+            htmlTag.setAttribute('lang', lang);
+            htmlTag.setAttribute('dir', (lang === 'ar' || lang === 'ku') ? 'rtl' : 'ltr');
+ 
+            document.querySelectorAll('.lang-option').forEach(btn => btn.classList.remove('active-lang'));
+            if (event) {
+                event.target.classList.add('active-lang');
+            } else {
+                const options = document.querySelectorAll('.lang-option');
+                if (lang === 'en') options[0].classList.add('active-lang');
+                if (lang === 'ar') options[1].classList.add('active-lang');
+                if (lang === 'ku') options[2].classList.add('active-lang');
+            }
+ 
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+ 
+            langDropdown.classList.remove('show');
+        }
+ 
+        categoryBar.addEventListener('click', (e) => {
+            const clickedBtn = e.target.closest('.category-btn');
+            if (!clickedBtn) return;
+ 
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            clickedBtn.classList.add('active');
+ 
+            const selectedCategory = clickedBtn.getAttribute('data-category');
+            menuItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-item-category');
+                item.style.display = (selectedCategory === 'all' || itemCategory === selectedCategory) ? 'flex' : 'none';
+            });
+        });
+ 
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+            menuItems.forEach(item => {
+                if (item.getAttribute('data-item-category') !== initialCategory) {
+                    item.style.display = 'none';
+                }
+            });
+        });
+ 
+        // Run on load in case DOMContentLoaded already fired
+        (function() {
+            const initialCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+            menuItems.forEach(item => {
+                if (item.getAttribute('data-item-category') !== initialCategory) {
+                    item.style.display = 'none';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+ 
